@@ -12,19 +12,38 @@ Selector de color y cuentagotas minimalista para X11 escrito en **C puro (`Xlib`
 - **Confirmación rápida:** Doble clic en cualquier color (dentro o fuera de la ventana), clic en el rectángulo inferior o tecla `Enter` para copiar `#RRGGBB` al portapapeles `CLIPBOARD` e imprimirlo en terminal.
 - **Modo directo por terminal (`-p`):** Captura un píxel de pantalla con cursor de cruz sin abrir ventana gráfica.
 
+---
+
 ## Instalación
 
-### Desde Releases (binario precompilado)
-Descarga el binario para tu arquitectura (`x86_64` o `arm64`) desde la sección [Releases](../../releases), dale permisos y muévelo a tu `$PATH`:
+### Nix / NixOS (Flakes)
+Ejecútalo directamente sin instalar o añádelo a tu perfil:
+```sh
+nix run github:khonsaloh/roda-de-color-e-picker
+nix profile install github:khonsaloh/roda-de-color-e-picker
+```
 
+### Debian / Ubuntu / Linux Mint (`.deb`)
+Descarga el paquete `.deb` para tu arquitectura (`amd64` o `arm64`) desde [Releases](../../releases) e instálalo:
+```sh
+sudo apt install ./rueda_color_1.0.0_amd64.deb
+```
+
+### Arch Linux / Manjaro
+Descarga el paquete `.pkg.tar.zst` desde [Releases](../../releases) e instálalo con `pacman`, o compílalo localmente con `makepkg`:
+```sh
+sudo pacman -U rueda_color-1.0.0-1-x86_64.pkg.tar.zst
+```
+
+### Binario directo (cualquier distribución Linux)
+Descarga el binario desde [Releases](../../releases), dale permisos y muévelo a tu `$PATH`:
 ```sh
 chmod +x rueda_color-linux-x86_64
 mv rueda_color-linux-x86_64 ~/.local/bin/rueda_color
 ```
 
-### Compilación manual
+### Compilación manual desde el código fuente
 Requiere únicamente un compilador de C (`gcc` o `clang`) y las cabeceras de X11 (`libx11-dev` en Debian/Ubuntu, `libx11` en Arch):
-
 ```sh
 make
 sudo make install
@@ -34,6 +53,8 @@ Para instalar en tu carpeta de usuario sin `sudo`:
 ```sh
 make PREFIX=$HOME/.local install
 ```
+
+---
 
 ## Uso
 
@@ -49,6 +70,7 @@ rueda_color -p -n
 ```
 
 ### Controles en ventana
+
 | Acción | Resultado |
 | :--- | :--- |
 | **Clic / arrastrar en rueda o barra** | Selecciona tono, saturación y brillo |
@@ -60,3 +82,4 @@ rueda_color -p -n
 ## Licencia
 
 MIT
+
