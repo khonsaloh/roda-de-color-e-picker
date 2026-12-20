@@ -1,0 +1,23 @@
+pkgname=rueda_color
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Selector de color y cuentagotas minimalista para X11 en C puro"
+arch=('x86_64' 'aarch64')
+url="https://github.com"
+license=('MIT')
+depends=('libx11')
+makedepends=('gcc' 'make')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname-$pkgver"
+    make
+}
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver"
+    make PREFIX=/usr DESTDIR="$pkgdir" install
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
+

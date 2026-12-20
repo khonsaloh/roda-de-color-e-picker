@@ -1,0 +1,11 @@
+Package: rueda-color
+Version: @VERSION@
+Section: graphics
+Priority: optional
+Architecture: @ARCH@
+Depends: libc6, libx11-6
+Maintainer: Usuario <usuario@github.com>
+Description: Selector de color y cuentagotas minimalista para X11
+ Rueda cromatica HSV y cuentagotas de pantalla escrito en C puro (Xlib)
+ con soporte nativo para el portapapeles de X11.
+

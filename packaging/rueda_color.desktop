@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Rueda de Color
+Comment=Selector de color y cuentagotas para X11
+Exec=rueda_color
+Icon=color-select
+Terminal=false
+Categories=Graphics;Utility;
+
