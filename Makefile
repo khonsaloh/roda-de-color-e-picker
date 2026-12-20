@@ -1,6 +1,7 @@
 CC ?= cc
 CFLAGS ?= -O2 -Wall -Wextra -pedantic
-LDFLAGS ?= -lX11 -lm
+LDFLAGS ?= 
+LDLIBS ?= -lX11 -lm
 PREFIX ?= /usr/local
 BINDIR ?= $(PREFIX)/bin
 
@@ -12,7 +13,7 @@ ARCH ?= $(shell dpkg --print-architecture 2>/dev/null || uname -m)
 all: $(TARGET)
 
 $(TARGET): $(SRC)
-	$(CC) $(CFLAGS) $(SRC) -o $(TARGET) $(LDFLAGS)
+	$(CC) $(CFLAGS) $(LDFLAGS) $(SRC) -o $(TARGET) $(LDLIBS)
 
 install: $(TARGET)
 	install -Dm755 $(TARGET) $(DESTDIR)$(BINDIR)/$(TARGET)
