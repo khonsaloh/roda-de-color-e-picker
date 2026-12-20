@@ -1,0 +1,62 @@
+# rueda_color
+
+Selector de color y cuentagotas minimalista para X11 escrito en **C puro (`Xlib`)**, sin dependencias de GTK, Qt ni herramientas externas como `yad` o `xclip`.
+
+## Características
+
+- **Binario ultra-ligero (~20 KB):** Compila directamente contra `libX11` y `libm`.
+- **Rueda cromática + cuentagotas simultáneos:**
+  - Haz clic o arrastra dentro de la rueda HSV y su barra de brillo.
+  - Haz clic o arrastra **fuera de la ventana** para capturar cualquier píxel de tu pantalla en tiempo real.
+  - Arrastra desde el **fondo oscuro** para mover la ventana libremente.
+- **Confirmación rápida:** Doble clic en cualquier color (dentro o fuera de la ventana), clic en el rectángulo inferior o tecla `Enter` para copiar `#RRGGBB` al portapapeles `CLIPBOARD` e imprimirlo en terminal.
+- **Modo directo por terminal (`-p`):** Captura un píxel de pantalla con cursor de cruz sin abrir ventana gráfica.
+
+## Instalación
+
+### Desde Releases (binario precompilado)
+Descarga el binario para tu arquitectura (`x86_64` o `arm64`) desde la sección [Releases](../../releases), dale permisos y muévelo a tu `$PATH`:
+
+```sh
+chmod +x rueda_color-linux-x86_64
+mv rueda_color-linux-x86_64 ~/.local/bin/rueda_color
+```
+
+### Compilación manual
+Requiere únicamente un compilador de C (`gcc` o `clang`) y las cabeceras de X11 (`libx11-dev` en Debian/Ubuntu, `libx11` en Arch):
+
+```sh
+make
+sudo make install
+```
+
+Para instalar en tu carpeta de usuario sin `sudo`:
+```sh
+make PREFIX=$HOME/.local install
+```
+
+## Uso
+
+```sh
+# Abrir rueda cromática + cuentagotas simultáneo
+rueda_color
+
+# Modo cuentagotas directo (sin abrir ventana)
+rueda_color -p
+
+# Solo imprimir el código hexadecimal sin tocar el portapapeles
+rueda_color -p -n
+```
+
+### Controles en ventana
+| Acción | Resultado |
+| :--- | :--- |
+| **Clic / arrastrar en rueda o barra** | Selecciona tono, saturación y brillo |
+| **Clic / arrastrar fuera de la ventana** | Captura el color de cualquier píxel en pantalla |
+| **Arrastrar fondo oscuro** | Mueve la ventana por el escritorio |
+| **Doble clic / clic en muestra / `Enter`** | Copia `#RRGGBB` al portapapeles, lo imprime y sale |
+| **Clic derecho / `Esc` / `q`** | Cancela y sale sin modificar el portapapeles |
+
+## Licencia
+
+MIT
