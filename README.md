@@ -35,6 +35,14 @@ Descarga el paquete `.pkg.tar.zst` desde [Releases](../../releases) e instálalo
 sudo pacman -U rueda_color-1.0.0-1-x86_64.pkg.tar.zst
 ```
 
+### Void Linux
+Puedes compilar e instalar el paquete usando `xbps-src` con la receta incluida en `packaging/void-template`, o instalar las dependencias (`libX11-devel`) y compilar manualmente:
+```sh
+sudo xbps-install -S base-devel libX11-devel
+make
+sudo make install
+```
+
 ### Binario directo (cualquier distribución Linux)
 Descarga el binario desde [Releases](../../releases), dale permisos y muévelo a tu `$PATH`:
 ```sh

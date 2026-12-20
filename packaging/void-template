@@ -1,0 +1,20 @@
+# Template file for 'rueda_color'
+pkgname=rueda_color
+version=@VERSION@
+revision=1
+build_style=gnu-makefile
+make_install_args="PREFIX=/usr"
+hostmakedepends="pkg-config"
+makedepends="libX11-devel"
+depends="libX11"
+short_desc="Selector de color y cuentagotas minimalista para X11 en C puro"
+maintainer="khonsaloh <khonsaloh@github.com>"
+license="MIT"
+homepage="https://github.com"
+distfiles="https://github.com{version}.tar.gz"
+checksum=SKIP
+
+post_install() {
+	vlicense LICENSE
+}
+

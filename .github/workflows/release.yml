@@ -1,4 +1,3 @@
-
 name: Build and Release
 
 on:
@@ -38,8 +37,10 @@ jobs:
 
       - name: Compile binary and build .deb package
         run: |
-          make CFLAGS="-O2 -Wall -Wextra -pedantic -s"
-          make deb ARCH=${{ matrix.deb_arch }}
+          VERSION="${GITHUB_REF_NAME#v}"
+          [[ "$GITHUB_REF" == refs/tags/v* ]] || VERSION="0.0.0"
+          make CFLAGS="-O2 -Wall -Wextra -pedantic -s" VERSION="$VERSION"
+          make deb ARCH=${{ matrix.deb_arch }} VERSION="$VERSION"
           cp rueda_color rueda_color-linux-${{ matrix.arch }}
           sha256sum rueda_color-linux-${{ matrix.arch }} *.deb > checksums-${{ matrix.arch }}.sha256
 
@@ -68,10 +69,12 @@ jobs:
 
       - name: Build Arch package (.pkg.tar.zst)
         run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          [[ "$GITHUB_REF" == refs/tags/v* ]] || VERSION="0.0.0"
           useradd -m builder
-          mkdir -p /tmp/archbuild/src/rueda_color-1.0.0
-          cp -r . /tmp/archbuild/src/rueda_color-1.0.0
-          cp packaging/PKGBUILD /tmp/archbuild/PKGBUILD
+          mkdir -p "/tmp/archbuild/src/rueda_color-$VERSION"
+          cp -r . "/tmp/archbuild/src/rueda_color-$VERSION"
+          sed "s/@VERSION@/$VERSION/g" packaging/PKGBUILD > /tmp/archbuild/PKGBUILD
           chown -R builder:builder /tmp/archbuild
           su builder -c "cd /tmp/archbuild && makepkg -e --nodeps"
           cp /tmp/archbuild/*.pkg.tar.zst .
@@ -84,6 +87,40 @@ jobs:
           path: |
             *.pkg.tar.zst
             checksums-arch.sha256
+
+  build-void:
+    name: Build Void Linux Package
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/void-linux/void-glibc-full:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install build dependencies
+        run: xbps-install -Syu && xbps-install -y base-devel libX11-devel xbps
+
+      - name: Build Void package (.xbps)
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          [[ "$GITHUB_REF" == refs/tags/v* ]] || VERSION="0.0.0"
+          make PREFIX=/usr DESTDIR="$PWD/voidpkg" install
+          install -Dm644 LICENSE "$PWD/voidpkg/usr/share/licenses/rueda_color/LICENSE"
+          xbps-create -A x86_64 -n "rueda_color-${VERSION}_1" \
+            -s "Selector de color y cuentagotas minimalista para X11 en C puro" \
+            -D "libX11>=0" -l "MIT" "$PWD/voidpkg"
+          xbps-rindex -a *.xbps
+          sha256sum *.xbps > checksums-void.sha256
+
+      - name: Upload Void artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-void
+          path: |
+            *.xbps
+            checksums-void.sha256
 
   verify-nix:
     name: Verify Nix Flake
@@ -100,7 +137,7 @@ jobs:
 
   release:
     name: Create GitHub Release
-    needs: [ build-linux, build-arch, verify-nix ]
+    needs: [ build-linux, build-arch, build-void, verify-nix ]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
@@ -115,4 +152,12 @@ jobs:
         with:
           generate_release_notes: true
           files: artifacts/*
+
+      - name: Keep only the last 3 releases
+        uses: dev-drprasad/delete-older-releases@v0.3.2
+        with:
+          keep_latest: 3
+          delete_tags: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

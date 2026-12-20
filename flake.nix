@@ -18,7 +18,7 @@
         {
           default = pkgs.stdenv.mkDerivation {
             pname = "rueda_color";
-            version = "1.0.0";
+            version = "git";
             src = ./.;
 
             buildInputs = [ pkgs.xorg.libX11 ];

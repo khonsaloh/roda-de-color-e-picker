@@ -1,5 +1,5 @@
 pkgname=rueda_color
-pkgver=1.0.0
+pkgver=@VERSION@
 pkgrel=1
 pkgdesc="Selector de color y cuentagotas minimalista para X11 en C puro"
 arch=('x86_64' 'aarch64')
